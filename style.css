@@ -1,0 +1,76 @@
+:root{
+  --bg:#0a192f;
+  --ink:#e8eefc;
+  --muted:#a9b7d3;
+  --accent:#64ffda;
+  --btn:#0d6efd;  /* Bootstrap primary for contrast */
+  --surface:#0f213a;
+  --radius:.75rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#0b0e14;
+}
+
+/* Hero */
+.hero{
+  background:var(--bg);
+  color:var(--ink);
+  padding:6rem 0 5rem;
+}
+.btn-accent{
+  border:2px solid var(--accent);
+  color:var(--accent);
+  background:transparent;
+}
+.btn-accent:hover,
+.btn-accent:focus{
+  background:rgba(100,255,218,.12);
+  color:var(--accent);
+  outline:2px solid var(--accent); outline-offset:2px;
+  transform:translateY(-1px);
+}
+
+/* Section titles */
+.section-title{font-weight:700}
+
+/* Timeline cards (interactive on hover/focus) */
+.timeline-card{
+  background:#fff; border:1px solid #dbe2ee; border-radius:var(--radius);
+  padding:.75rem; transition:transform .2s ease, box-shadow .2s ease;
+  position:relative;
+}
+.timeline-card:focus{outline:3px solid var(--accent); outline-offset:2px}
+.timeline-card:hover,
+.timeline-card:focus{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.15); }
+.timeline-meta{ padding-top:.5rem }
+.timeline-hidden{
+  margin-top:.5rem; color:#334; font-size:.925rem; display:none
+}
+.timeline-card:hover .timeline-hidden,
+.timeline-card:focus .timeline-hidden{ display:block }
+
+/* Accessible form card */
+.form-card{
+  max-width:560px; background:#fff; border:1px solid #e1e6f0; border-radius:var(--radius);
+  padding:1.25rem;
+}
+
+/* Arabic large heading */
+.arabic-title{ font-size:1.15rem; letter-spacing:.02em; color:var(--muted) }
+
+/* Focus styles everywhere */
+:focus-visible{ outline:3px solid var(--accent); outline-offset:3px; border-radius:6px }
+
+/* Improve button contrast just in case */
+.btn-primary{ background:var(--btn); border-color:var(--btn) }
+
+/* RTL tweaks: when html[dir="rtl"], flip icon margins quickly */
+html[dir="rtl"] .bi{ margin-left:.5rem; margin-right:0 }
+html[dir="ltr"] .bi{ margin-right:.5rem; margin-left:0 }
+
+/* “Skip to content” utility visible on keyboard focus */
+.skip-link{ position:absolute; left:-9999px; top:auto }
+.skip-link:focus{ left:1rem; top:1rem; background:#000; color:#fff; padding:.5rem .75rem; z-index:10000 }
